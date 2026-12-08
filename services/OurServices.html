@@ -114,7 +114,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     html[lang="ta"] .font-label { font-family: "Noto Sans Tamil", "Source Code Pro", monospace; }
   </style>
-<meta content="#080B1A" name="theme-color"/></head>
+<meta content="#080B1A" name="theme-color"/>
+<style id="ssra-creative-showcase">
+.ssra-showcase{max-width:1180px;margin:55px auto;padding:28px 20px}
+.ssra-showcase h2{font-size:clamp(25px,3vw,36px);margin-bottom:10px}
+.ssra-intro{opacity:.82;line-height:1.8;margin-bottom:25px}
+.ssra-video-grid,.ssra-service-grid,.ssra-future-grid,.ssra-software-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
+.ssra-video-card,.ssra-info-card{overflow:hidden;border:1px solid rgba(232,163,61,.35);border-radius:16px;background:linear-gradient(145deg,rgba(43,29,79,.96),rgba(17,13,39,.98));box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .25s,border-color .25s}
+.ssra-video-card:hover,.ssra-info-card:hover{transform:translateY(-5px);border-color:#E8A33D}
+.ssra-video-card a{text-decoration:none;color:inherit;display:block}
+.ssra-video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ssra-video-copy{padding:16px}
+.ssra-video-copy h3,.ssra-info-card h3{font-size:17px;line-height:1.5;margin:7px 0}
+.ssra-kicker{font-size:11px;letter-spacing:1.5px;color:#E8A33D;text-transform:uppercase}
+.ssra-play{display:inline-block;color:#E8A33D;font-weight:700;margin-top:8px}
+.ssra-info-card{padding:23px}
+.ssra-info-card p{line-height:1.75;opacity:.85}
+.ssra-status{display:inline-block;border:1px solid #E8A33D;color:#E8A33D;border-radius:30px;padding:6px 11px;font-size:11px;letter-spacing:.5px;margin-top:10px}
+.ssra-software-note{border-left:3px solid #E8A33D;padding:12px 16px;margin:20px 0;background:rgba(232,163,61,.08)}
+@media(max-width:600px){.ssra-showcase{padding:20px 14px;margin:35px auto}.ssra-video-grid,.ssra-service-grid,.ssra-future-grid,.ssra-software-grid{grid-template-columns:1fr}}
+</style>
+
+</head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 <!-- HEADER -->
@@ -185,6 +206,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 End-to-end narrative and visual production from concept treatment and cinematography to final master delivery.
               </p>
 </div>
+
+<!-- SSRA UNIVERSE CREATIVE SHOWCASE START -->
+
+<section class="ssra-showcase">
+<div class="ssra-kicker">WHAT WE CREATE</div>
+<h2>Our Professional Services | எங்கள் சேவைகள்</h2>
+<p class="ssra-intro">From AI-powered video production to custom software and websites, SSRA UNIVERSE creates digital experiences for businesses, brands and creators.</p>
+<div class="ssra-service-grid"><article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>AI Advertisement & Commercial Videos</h3><p>AI-powered TV-style ads, brand promotions, product advertisements and campaign videos.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>AI Cinematic Film Production</h3><p>Short films, story-based films, cinematic scenes and visual storytelling.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>AI 2D & 3D Animation</h3><p>Tamil 3D animation, cartoon videos, character animation and kids content.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>AI Presenter & Avatar Videos</h3><p>Realistic male and female AI presenters, spokesperson and explainer videos.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Real Estate & Property Promotions</h3><p>Property walkthroughs, land promotions, cinematic real-estate advertisements.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Social Media & Short-form Videos</h3><p>YouTube Shorts, Instagram Reels, Facebook videos and promotional creatives.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Educational & Explainer Videos</h3><p>Training, awareness, educational, documentary and informative videos.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Editing, Voiceover & Post-production</h3><p>Video editing, Tamil narration, subtitles, sound design and finishing.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Custom Software Development</h3><p>Business software, web applications, dashboards and custom automation solutions.</p></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Website Design & Development</h3><p>Professional business websites, portfolio websites and custom web platforms.</p></article></div>
+</section>
+<section class="ssra-showcase">
+<div class="ssra-kicker">OUR SOFTWARE PORTFOLIO</div>
+<h2>Software & Digital Products</h2>
+<p class="ssra-intro">A preview of products developed or being developed by SSRA UNIVERSE.</p>
+<div class="ssra-software-grid">
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>SSRA Content Master AI Hub</h3><p>Our content planning, production and publishing management platform.</p><span class="ssra-status">PRIVATE SHOWCASE • VIEW ONLY</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>AI Seller Pro</h3><p>A multi-marketplace seller software concept for Amazon, Flipkart and Meesho.</p><span class="ssra-status">PRIVATE SHOWCASE • VIEW ONLY</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>SSRA Personal Algo Trading</h3><p>A separate trading research and paper-trading software project.</p><span class="ssra-status">PRIVATE SHOWCASE • VIEW ONLY</span></article>
+</div>
+<div class="ssra-software-note"><strong>Portfolio Preview Only:</strong> These cards are for presentation. No customer login, dashboard access, software access or private system access is provided through this website.</div>
+</section>
+<section class="ssra-showcase">
+<div class="ssra-kicker">WHAT'S NEXT</div>
+<h2>Future Plans | Coming Soon</h2>
+<p class="ssra-intro">We are continuously developing new digital products and services. More innovations are on the way.</p>
+<div class="ssra-future-grid"><article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Algo Trading Platform</h3><p>Development in progress. Planned for a future release.</p><span class="ssra-status">IN DEVELOPMENT • COMING SOON</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Amazon Seller Workspace</h3><p>Marketplace integration and seller tools — coming soon.</p><span class="ssra-status">IN DEVELOPMENT • COMING SOON</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Flipkart Seller Workspace</h3><p>Marketplace integration and seller tools — coming soon.</p><span class="ssra-status">IN DEVELOPMENT • COMING SOON</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>Meesho Seller Workspace</h3><p>Marketplace integration and seller tools — coming soon.</p><span class="ssra-status">IN DEVELOPMENT • COMING SOON</span></article>
+<article class="ssra-info-card"><div class="ssra-kicker">SSRA UNIVERSE</div><h3>More AI Products & Digital Solutions</h3><p>New AI-powered applications, automation and digital products — coming soon.</p><span class="ssra-status">IN DEVELOPMENT • COMING SOON</span></article></div>
+</section>
+
+<!-- SSRA UNIVERSE CREATIVE SHOWCASE END -->
 <footer class="pt-4 border-t border-outline">
 <a class="inline-flex items-center gap-2 text-metallic-gold hover:text-bright-gold font-body text-label-lg transition-colors duration-state-change" href="../contact/ContactUs.html">
 <span data-design-text-token="label-lg" data-i18n="enquire_btn">Enquire Now</span>

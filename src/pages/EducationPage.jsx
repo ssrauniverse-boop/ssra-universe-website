@@ -1,20 +1,66 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  BookOpen,
-  Cpu,
-  Globe,
-  Info,
-  Landmark,
-  Languages,
-} from 'lucide-react'
-import { MEDIA_ASSETS, OFFICIAL_VIDEOS } from '../data/siteConfig'
+import { ArrowRight } from 'lucide-react'
+import { MEDIA_ASSETS, OFFICIAL_VIDEOS, getVerifiedVideoUrl } from '../data/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { usePageSeo } from '../hooks/usePageSeo'
+import { EditorialImageCard } from '../components/EditorialImageCard'
 import { ResilientImage } from '../components/ResilientImage'
 import { VideoCard } from '../components/VideoCard'
 
-const TRACK_ICONS = [BookOpen, Languages, Landmark, Globe, Cpu, Info]
+// Seven distinct bespoke images for the 7 Educational Content pillars.
+// Only pillars with genuine published public videos link to YouTube; upcoming tracks
+// display honest Coming Soon / Enquiry states without fabricating links.
+const EDUCATION_MEDIA = [
+  {
+    src: MEDIA_ASSETS.educationStudio,
+    fallback: MEDIA_ASSETS.fallbackEducation,
+    alt: 'Editorial desk with educational scripts, storyboards, and open reference books',
+    videoId: null,
+    upcoming: false,
+  },
+  {
+    src: MEDIA_ASSETS.postProduction,
+    fallback: MEDIA_ASSETS.fallbackStudio,
+    alt: 'Tamil educational video editing, narration, and subtitle studio suite',
+    videoId: null,
+    upcoming: true,
+  },
+  {
+    src: MEDIA_ASSETS.tamilHeritage,
+    fallback: MEDIA_ASSETS.fallbackTemple,
+    alt: 'South Indian temple gopuram at twilight symbolizing Tamil history and culture',
+    videoId: 'qKmLiuOseN0',
+    upcoming: false,
+  },
+  {
+    src: MEDIA_ASSETS.scienceKnowledge,
+    fallback: MEDIA_ASSETS.fallbackEducation,
+    alt: 'Educational science study desk with brass armillary sphere, prism, and broadcast microphone',
+    videoId: 'X-CGkT4L-B8',
+    upcoming: false,
+  },
+  {
+    src: MEDIA_ASSETS.aiVisuals,
+    fallback: MEDIA_ASSETS.fallbackStudio,
+    alt: 'Technology and AI education visual studio workstation',
+    videoId: null,
+    upcoming: true,
+  },
+  {
+    src: MEDIA_ASSETS.socialCreative,
+    fallback: MEDIA_ASSETS.fallbackEducation,
+    alt: 'Useful everyday information short-form visual production desk',
+    videoId: '81uU4rmcE4A',
+    upcoming: false,
+  },
+  {
+    src: MEDIA_ASSETS.digitalMedia,
+    fallback: MEDIA_ASSETS.fallbackStudio,
+    alt: 'Informative video content broadcast studio with multi-monitor editing timeline',
+    videoId: null,
+    upcoming: false,
+  },
+]
 
 export function EducationPage() {
   usePageSeo('education')
@@ -22,6 +68,7 @@ export function EducationPage() {
 
   const mainTracks = t.education.tracks.slice(0, 6)
   const videoTrack = t.education.tracks[6]
+  const videoTrackMedia = EDUCATION_MEDIA[6]
   const educationalVideos = OFFICIAL_VIDEOS.filter(
     (v) => v.group === 'education' || v.group === 'culture'
   )
@@ -32,9 +79,9 @@ export function EducationPage() {
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0">
           <ResilientImage
-            src={MEDIA_ASSETS.educationStudio}
+            src={MEDIA_ASSETS.scienceKnowledge}
             fallbackSrc={MEDIA_ASSETS.fallbackEducation}
-            alt="Editorial creative study desk with storyboards and books"
+            alt="Educational science and Tamil cultural knowledge recording desk"
             loading="eager"
             className="h-full w-full object-cover opacity-35"
           />
@@ -52,7 +99,7 @@ export function EducationPage() {
         </div>
       </section>
 
-      {/* SEVEN PILLARS OF PURPOSEFUL EDUCATION */}
+      {/* SEVEN IMAGE-LED EDUCATIONAL CONTENT CARDS */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-22 lg:px-8">
         <div className="mb-12 flex max-w-2xl flex-col gap-2.5">
           <p className="text-sm font-semibold text-[#E8A33D]">{t.education.tracksEyebrow}</p>
@@ -63,47 +110,80 @@ export function EducationPage() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {mainTracks.map((track, idx) => {
-            const Icon = TRACK_ICONS[idx]
+            const media = EDUCATION_MEDIA[idx]
+            const verifiedHref = media.videoId ? getVerifiedVideoUrl(media.videoId) : null
+            const enquireRoute = `/contact?subject=${encodeURIComponent(track.title)}`
+            const metaLabel = verifiedHref
+              ? t.common.verifiedRelease
+              : media.upcoming
+                ? t.common.comingSoonSeries
+                : t.common.educationalEnquiry
+
             return (
-              <article
+              <EditorialImageCard
                 key={track.num}
-                className="flex h-full flex-col gap-4 rounded-xl border border-[#33255B] bg-[#1B1035] p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-heading text-sm font-bold text-[#E8A33D] tabular-nums">
-                    {track.num}
-                  </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#33255B] bg-[#0C081A] text-[#E8A33D]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-[#F8F7FB]">{track.title}</h3>
-                <p className="text-sm leading-relaxed text-[#D2CFE0]">{track.desc}</p>
-              </article>
+                num={track.num}
+                title={track.title}
+                desc={track.desc}
+                imageSrc={media.src}
+                fallbackSrc={media.fallback}
+                imageAlt={media.alt}
+                meta={metaLabel}
+                href={verifiedHref || undefined}
+                to={verifiedHref ? undefined : enquireRoute}
+                actionLabel={
+                  verifiedHref
+                    ? t.common.watchOnYoutube
+                    : media.upcoming
+                      ? t.common.comingSoonEnquire
+                      : t.common.enquireNow
+                }
+              />
             )
           })}
+        </div>
 
-          {videoTrack && (
-            <article className="flex flex-col items-start justify-between gap-6 rounded-xl border border-[#E8A33D]/55 bg-[#1B1035] p-8 md:col-span-2 md:flex-row md:items-center lg:col-span-3">
-              <div className="flex max-w-2xl flex-col gap-2.5">
-                <span className="font-heading text-sm font-bold text-[#E8A33D] tabular-nums">
-                  {videoTrack.num}
-                </span>
-                <h3 className="font-heading text-2xl font-bold text-[#F8F7FB]">
+        {/* Seventh Educational Pillar: Informative Video Content (balanced image-led wide feature) */}
+        {videoTrack && (
+          <article className="mt-8 grid grid-cols-1 items-stretch overflow-hidden rounded-xl border border-[#E8A33D]/55 bg-[#1B1035] lg:grid-cols-12">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#0C081A] lg:col-span-5 lg:aspect-auto">
+              <ResilientImage
+                src={videoTrackMedia.src}
+                fallbackSrc={videoTrackMedia.fallback}
+                alt={videoTrackMedia.alt}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-6 p-8 lg:col-span-7">
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#E8A33D]">
+                  <span className="font-heading text-sm font-bold tabular-nums">
+                    {videoTrack.num}
+                  </span>
+                  <span aria-hidden="true" className="text-[#9B96B2]">
+                    ·
+                  </span>
+                  <span>{t.common.educationalEnquiry}</span>
+                </div>
+                <h3 className="font-heading text-2xl font-bold text-[#F8F7FB] sm:text-3xl">
                   {videoTrack.title}
                 </h3>
                 <p className="text-base leading-relaxed text-[#D2CFE0]">{videoTrack.desc}</p>
               </div>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
-              >
-                <span>{t.education.ctaBtn}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </article>
-          )}
-        </div>
+
+              <div>
+                <Link
+                  to={`/contact?subject=${encodeURIComponent(videoTrack.title)}`}
+                  className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
+                >
+                  <span>{t.education.ctaBtn}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        )}
       </section>
 
       {/* PUBLISHED EDUCATIONAL & HERITAGE RELEASES */}
@@ -133,7 +213,7 @@ export function EducationPage() {
             </div>
 
             <Link
-              to="/contact"
+              to={`/contact?subject=${encodeURIComponent(t.education.ctaHeading)}`}
               className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
             >
               <span>{t.education.ctaBtn}</span>

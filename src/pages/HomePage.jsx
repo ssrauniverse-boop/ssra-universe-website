@@ -85,14 +85,12 @@ export function HomePage() {
           </div>
 
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="relative rounded-full border border-[#E8A33D]/45 bg-[#1B1035]/70 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
-              <img
-                src={BRAND.logo}
-                alt="SSRA UNIVERSE Official Circular Emblem"
-                className="h-56 w-56 object-contain sm:h-72 sm:w-72 lg:h-80 lg:w-80"
-                referrerPolicy="no-referrer"
-              />
-            </div>
+            <img
+              src={BRAND.logo}
+              alt="SSRA UNIVERSE Official Circular Emblem"
+              className="h-60 w-60 object-contain drop-shadow-[0_20px_48px_rgba(0,0,0,0.6)] sm:h-76 sm:w-76 lg:h-84 lg:w-84"
+              referrerPolicy="no-referrer"
+            />
           </div>
         </div>
       </section>
@@ -217,7 +215,7 @@ export function HomePage() {
           </div>
 
           <Link
-            to="/universe"
+            to="/entertainment"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#E8A33D] whitespace-nowrap transition-colors duration-200 hover:text-[#F5BE62]"
           >
             <span>{t.home.originalsAllCta}</span>
@@ -257,13 +255,16 @@ export function HomePage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {t.home.servicesList.map((item) => (
-                <div
+                <Link
                   key={item.title}
-                  className="rounded-lg border border-[#33255B] bg-[#1B1035] p-5"
+                  to={`/contact?subject=${encodeURIComponent(item.title)}`}
+                  className="group rounded-lg border border-[#33255B] bg-[#1B1035] p-5 transition-colors duration-200 hover:border-[#E8A33D]/75"
                 >
-                  <h3 className="font-heading text-lg font-bold text-[#F8F7FB]">{item.title}</h3>
+                  <h3 className="font-heading text-lg font-bold text-[#F8F7FB] transition-colors duration-200 group-hover:text-[#F5BE62]">
+                    {item.title}
+                  </h3>
                   <p className="mt-1.5 text-sm text-[#D2CFE0]">{item.desc}</p>
-                </div>
+                </Link>
               ))}
             </div>
 

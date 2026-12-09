@@ -1,18 +1,57 @@
-import { Camera, Clapperboard, Film, Smile, Tv, Video } from 'lucide-react'
-import { BRAND, MEDIA_ASSETS, OFFICIAL_VIDEOS } from '../data/siteConfig'
+import { BRAND, MEDIA_ASSETS, OFFICIAL_VIDEOS, getVerifiedVideoUrl } from '../data/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { usePageSeo } from '../hooks/usePageSeo'
+import { EditorialImageCard } from '../components/EditorialImageCard'
 import { ResilientImage } from '../components/ResilientImage'
 import { VideoCard } from '../components/VideoCard'
 import { YouTubeIcon } from '../components/SocialIcons'
 
-const CATEGORY_ICONS = [Film, Tv, Smile, Clapperboard, Camera, Video]
+// Each Entertainment card uses a distinct studio photograph and either its exact
+// verified public YouTube video URL or an honest enquiry route (never a fabricated link).
+const ENTERTAINMENT_MEDIA = [
+  {
+    src: MEDIA_ASSETS.heroStage,
+    fallback: MEDIA_ASSETS.fallbackCinema,
+    alt: 'Original short film soundstage and cinema camera rig',
+    videoId: 'gPUSsYMMRDg',
+  },
+  {
+    src: MEDIA_ASSETS.digitalMedia,
+    fallback: MEDIA_ASSETS.fallbackStudio,
+    alt: 'Digital entertainment series studio broadcast desk',
+    videoId: 'sIoC3AFwv4A',
+  },
+  {
+    src: MEDIA_ASSETS.animationStudio,
+    fallback: MEDIA_ASSETS.fallbackCinema,
+    alt: 'Tamil 3D animation comedy and family entertainment studio workstation',
+    videoId: '4Ews2LB-vhY',
+  },
+  {
+    src: MEDIA_ASSETS.tamilHeritage,
+    fallback: MEDIA_ASSETS.fallbackTemple,
+    alt: 'Atmospheric Tamil architectural silhouette for cinematic storytelling',
+    videoId: 'm75ymCf1rrY',
+  },
+  {
+    src: MEDIA_ASSETS.commercialShoot,
+    fallback: MEDIA_ASSETS.fallbackStudio,
+    alt: 'Behind-the-scenes studio camera crew and precision lighting setup',
+    videoId: null, // No published BTS video yet — routes honestly to enquiry
+  },
+  {
+    src: MEDIA_ASSETS.aiVisuals,
+    fallback: MEDIA_ASSETS.fallbackCinema,
+    alt: 'Creative visual productions and cinematic concept storyboard display',
+    videoId: '7tpjJ0VIuTI',
+  },
+]
 
 export function EntertainmentPage() {
   usePageSeo('entertainment')
   const { t } = useLanguage()
 
-  const entertainmentVideos = OFFICIAL_VIDEOS.filter((v) => v.group === 'entertainment')
+  const entertainmentVideos = OFFICIAL_VIDEOS.filter((v) => v.group === 'entertainment').slice(0, 6)
 
   return (
     <>
@@ -40,7 +79,7 @@ export function EntertainmentPage() {
         </div>
       </section>
 
-      {/* SIX ENTERTAINMENT FORMATS */}
+      {/* SIX IMAGE-LED ENTERTAINMENT CARDS (MATCHING OUR UNIVERSE VISUAL QUALITY) */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-22 lg:px-8">
         <div className="mb-12 flex max-w-2xl flex-col gap-2.5">
           <p className="text-sm font-semibold text-[#E8A33D]">
@@ -53,23 +92,24 @@ export function EntertainmentPage() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {t.entertainment.categories.map((item, idx) => {
-            const Icon = CATEGORY_ICONS[idx]
+            const media = ENTERTAINMENT_MEDIA[idx]
+            const verifiedHref = media.videoId ? getVerifiedVideoUrl(media.videoId) : null
+            const enquireRoute = `/contact?subject=${encodeURIComponent(item.title)}`
+
             return (
-              <article
+              <EditorialImageCard
                 key={item.num}
-                className="flex h-full flex-col gap-4 rounded-xl border border-[#33255B] bg-[#1B1035] p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-heading text-sm font-bold text-[#E8A33D] tabular-nums">
-                    {item.num}
-                  </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#33255B] bg-[#0C081A] text-[#E8A33D]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-[#F8F7FB]">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[#D2CFE0]">{item.desc}</p>
-              </article>
+                num={item.num}
+                title={item.title}
+                desc={item.desc}
+                imageSrc={media.src}
+                fallbackSrc={media.fallback}
+                imageAlt={media.alt}
+                meta={verifiedHref ? t.common.verifiedRelease : t.common.productionEnquiry}
+                href={verifiedHref || undefined}
+                to={verifiedHref ? undefined : enquireRoute}
+                actionLabel={verifiedHref ? t.common.watchOnYoutube : t.common.enquireNow}
+              />
             )
           })}
         </div>

@@ -20,11 +20,17 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export function ContactPage() {
   usePageSeo('contact')
   const { t } = useLanguage()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const prefilledTopic = searchParams.get('service') || searchParams.get('subject') || ''
 
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState(() => searchParams.get('subject') || '')
+  const [subjectState, setSubjectState] = useState({
+    source: prefilledTopic,
+    value: prefilledTopic,
+  })
+  const subject = subjectState.source === prefilledTopic ? subjectState.value : prefilledTopic
+  const setSubject = (nextVal) => setSubjectState({ source: prefilledTopic, value: nextVal })
   const [message, setMessage] = useState('')
   // Honeypot anti-spam field (kept invisible to human visitors)
   const [companyWebsite, setCompanyWebsite] = useState('')
@@ -125,7 +131,10 @@ export function ContactPage() {
   const handleReset = () => {
     setFullName('')
     setEmail('')
-    setSubject('')
+    setSubjectState({ source: '', value: '' })
+    if (prefilledTopic) {
+      setSearchParams({}, { replace: true })
+    }
     setMessage('')
     setErrors({})
     setRateLimited(false)
@@ -169,6 +178,17 @@ export function ContactPage() {
             <h2 className="font-heading text-2xl font-bold text-[#F8F7FB] sm:text-3xl">
               {t.contact.formHeading}
             </h2>
+
+            {prefilledTopic && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E8A33D]/55 bg-[#26184A]/70 px-4 py-3 text-sm">
+                <p className="text-[#F8F7FB]">
+                  <span className="font-semibold text-[#E8A33D]">
+                    {t.contact.selectedServiceLabel}:{' '}
+                  </span>
+                  <span>{prefilledTopic}</span>
+                </p>
+              </div>
+            )}
 
             {/* Clear disclosure of mailto fallback */}
             <div className="mt-4 flex items-start gap-3 rounded-lg border border-[#E8A33D]/35 bg-[#0C081A]/80 p-4 text-sm text-[#D2CFE0]">

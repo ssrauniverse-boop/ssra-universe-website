@@ -38,6 +38,16 @@ jobs:
       - name: Build production Vite bundle
         run: npm run build
 
+      - name: Verify production dist output
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          test -f dist/assets/ssra-universe-original-logo.png
+          grep -q '/ssra-universe-website/assets/' dist/index.html
+          ! grep -q '/src/main.jsx' dist/index.html
+          ! grep -q '%BASE_URL%' dist/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

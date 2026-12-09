@@ -20,6 +20,7 @@ export function ResilientImage({
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={handleError}
         className={className}
@@ -33,6 +34,7 @@ export function ResilientImage({
         src={fallbackSrc}
         alt={alt}
         loading={loading}
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={handleError}
         className={className}

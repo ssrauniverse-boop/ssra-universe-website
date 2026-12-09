@@ -57,7 +57,7 @@ export function VideoCard({ video, showEnquireLink = false }) {
 
           {showEnquireLink && (
             <Link
-              to={`/contact?subject=${encodeURIComponent(`${category} — ${video.title}`)}`}
+              to={`/contact/?subject=${encodeURIComponent(`${category} — ${video.title}`)}`}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D2CFE0] transition-colors duration-200 hover:text-[#F5BE62]"
             >
               <span>{t.common.enquireSimilar}</span>

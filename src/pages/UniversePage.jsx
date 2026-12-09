@@ -12,37 +12,37 @@ const REALM_MEDIA = [
     src: MEDIA_ASSETS.heroStage,
     fallback: MEDIA_ASSETS.fallbackCinema,
     alt: 'Cinema and filmmaking soundstage with warm spotlighting',
-    to: '/entertainment',
+    to: '/entertainment/',
   },
   {
     src: MEDIA_ASSETS.educationStudio,
     fallback: MEDIA_ASSETS.fallbackEducation,
     alt: 'Creative storytelling desk with scripts and storyboards',
-    to: '/services',
+    to: '/services/',
   },
   {
     src: MEDIA_ASSETS.tamilHeritage,
     fallback: MEDIA_ASSETS.fallbackTemple,
     alt: 'Tamil temple gopuram at twilight symbolizing Tamil heritage and culture',
-    to: '/education',
+    to: '/education/',
   },
   {
     src: MEDIA_ASSETS.digitalMedia,
     fallback: MEDIA_ASSETS.fallbackStudio,
     alt: 'Digital media broadcast and multi-platform studio workstation',
-    to: '/entertainment',
+    to: '/entertainment/',
   },
   {
     src: MEDIA_ASSETS.animationStudio,
     fallback: MEDIA_ASSETS.fallbackCinema,
     alt: 'Original creative projects and 3D character animation workstation',
-    to: '/services',
+    to: '/services/',
   },
   {
     src: MEDIA_ASSETS.postProduction,
     fallback: MEDIA_ASSETS.fallbackStudio,
     alt: 'Visual creativity color grading and post-production cinema suite',
-    to: '/services',
+    to: '/services/',
   },
 ]
 
@@ -122,14 +122,14 @@ export function UniversePage() {
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link
-                  to="/services"
+                  to="/services/"
                   className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
                 >
                   <span>{t.common.viewServices}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  to={`/contact?subject=${encodeURIComponent(finalRealm.title)}`}
+                  to={`/contact/?subject=${encodeURIComponent(finalRealm.title)}`}
                   className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg border border-[#33255B] bg-[#0C081A] px-5 py-3 text-sm font-semibold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D] hover:text-[#F5BE62]"
                 >
                   <span>{t.common.enquireNow}</span>

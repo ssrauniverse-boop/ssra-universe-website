@@ -97,7 +97,7 @@ export function EntertainmentPage() {
           {t.entertainment.categories.map((item, idx) => {
             const media = ENTERTAINMENT_MEDIA[idx]
             const verifiedHref = media.videoId ? getVerifiedVideoUrl(media.videoId) : null
-            const enquireRoute = `/contact?subject=${encodeURIComponent(item.title)}`
+            const enquireRoute = `/contact/?subject=${encodeURIComponent(item.title)}`
 
             return (
               <EditorialImageCard

@@ -7,12 +7,12 @@ import { FacebookIcon, InstagramIcon, YouTubeIcon } from './SocialIcons'
 
 const NAV_LINKS = [
   { to: '/', key: 'home', end: true },
-  { to: '/about', key: 'about' },
-  { to: '/universe', key: 'universe' },
-  { to: '/entertainment', key: 'entertainment' },
-  { to: '/education', key: 'education' },
-  { to: '/services', key: 'services' },
-  { to: '/contact', key: 'contact' },
+  { to: '/about/', key: 'about' },
+  { to: '/universe/', key: 'universe' },
+  { to: '/entertainment/', key: 'entertainment' },
+  { to: '/education/', key: 'education' },
+  { to: '/services/', key: 'services' },
+  { to: '/contact/', key: 'contact' },
 ]
 
 export function Layout({ children }) {
@@ -133,7 +133,7 @@ export function Layout({ children }) {
             className="border-t border-white/10 bg-[#1B1035] px-4 py-5 lg:hidden"
           >
             <nav aria-label="Mobile Navigation" className="mx-auto flex max-w-[1280px] flex-col gap-1">
-              {[...NAV_LINKS, { to: '/privacy', key: 'privacy' }].map((item) => (
+              {[...NAV_LINKS, { to: '/privacy/', key: 'privacy' }].map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -192,7 +192,7 @@ export function Layout({ children }) {
                 {t.common.footerNavTitle}
               </h2>
               <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                {[...NAV_LINKS, { to: '/privacy', key: 'privacy' }].map((item) => (
+                {[...NAV_LINKS, { to: '/privacy/', key: 'privacy' }].map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
@@ -257,11 +257,11 @@ export function Layout({ children }) {
           <div className="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-[#9B96B2] sm:flex-row">
             <p>{t.common.footerCopyright}</p>
             <div className="flex items-center gap-4">
-              <Link to="/privacy" className="transition-colors duration-200 hover:text-[#F5BE62]">
+              <Link to="/privacy/" className="transition-colors duration-200 hover:text-[#F5BE62]">
                 {t.nav.privacy}
               </Link>
               <span aria-hidden="true">·</span>
-              <Link to="/contact" className="transition-colors duration-200 hover:text-[#F5BE62]">
+              <Link to="/contact/" className="transition-colors duration-200 hover:text-[#F5BE62]">
                 {t.nav.contact}
               </Link>
             </div>

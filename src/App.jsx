@@ -31,21 +31,21 @@ export function App() {
 
             {/* Legacy Static HTML Bookmark Redirects */}
             <Route path="/home/Home.html" element={<Navigate to="/" replace />} />
-            <Route path="/about/AboutUs.html" element={<Navigate to="/about" replace />} />
-            <Route path="/universe/OurUniverse.html" element={<Navigate to="/universe" replace />} />
+            <Route path="/about/AboutUs.html" element={<Navigate to="/about/" replace />} />
+            <Route path="/universe/OurUniverse.html" element={<Navigate to="/universe/" replace />} />
             <Route
               path="/entertainment/Entertainment.html"
-              element={<Navigate to="/entertainment" replace />}
+              element={<Navigate to="/entertainment/" replace />}
             />
             <Route
               path="/education/EducationalContent.html"
-              element={<Navigate to="/education" replace />}
+              element={<Navigate to="/education/" replace />}
             />
-            <Route path="/services/OurServices.html" element={<Navigate to="/services" replace />} />
-            <Route path="/contact/ContactUs.html" element={<Navigate to="/contact" replace />} />
+            <Route path="/services/OurServices.html" element={<Navigate to="/services/" replace />} />
+            <Route path="/contact/ContactUs.html" element={<Navigate to="/contact/" replace />} />
             <Route
               path="/privacy/PrivacyPolicy.html"
-              element={<Navigate to="/privacy" replace />}
+              element={<Navigate to="/privacy/" replace />}
             />
 
             {/* 404 Handling */}

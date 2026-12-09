@@ -24,13 +24,13 @@ export function NotFoundPage() {
           <span>{t.notFound.backHome}</span>
         </Link>
         <Link
-          to="/universe"
+          to="/universe/"
           className="inline-flex min-h-[46px] items-center rounded-lg border border-[#33255B] bg-[#1B1035] px-5 py-3 text-sm font-semibold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D]"
         >
           {t.nav.universe}
         </Link>
         <Link
-          to="/contact"
+          to="/contact/"
           className="inline-flex min-h-[46px] items-center rounded-lg border border-[#33255B] bg-[#1B1035] px-5 py-3 text-sm font-semibold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D]"
         >
           {t.nav.contact}

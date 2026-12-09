@@ -3,36 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SSRA UNIVERSE</title>
+    <title>Page Not Found — SSRA UNIVERSE</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="googlebot" content="noindex, follow" />
+    <link rel="icon" type="image/png" href="/ssra-universe-website/assets/ssra-universe-original-logo.png" />
     <script>
-      // GitHub Project Pages SPA redirect: preserves route, query, and hash
-      // for https://ssrauniverse-boop.github.io/ssra-universe-website/<route>
-      var pathSegmentsToKeep = 1
-      var l = window.location
-      l.replace(
-        l.protocol +
-          '//' +
-          l.hostname +
-          (l.port ? ':' + l.port : '') +
-          l.pathname
-            .split('/')
-            .slice(0, 1 + pathSegmentsToKeep)
-            .join('/') +
-          '/?/' +
-          l.pathname
-            .slice(1)
-            .split('/')
-            .slice(pathSegmentsToKeep)
-            .join('/')
-            .replace(/&/g, '~and~') +
-          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-          l.hash
-      )
+      // Redirect only known legacy HTML bookmarks or case-mismatched valid routes to
+      // their canonical HTTP 200 URLs; genuinely unknown URLs stay on this 404 page
+      // so search engines do not see soft-404 redirects.
+      ;(function () {
+        var base = '/ssra-universe-website'
+        var l = window.location
+        var normalized = l.pathname.replace(/\/+$/, '').toLowerCase()
+        var legacyMap = {
+          '/ssra-universe-website/home/home.html': base + '/',
+          '/ssra-universe-website/about/aboutus.html': base + '/about/',
+          '/ssra-universe-website/universe/ouruniverse.html': base + '/universe/',
+          '/ssra-universe-website/entertainment/entertainment.html': base + '/entertainment/',
+          '/ssra-universe-website/education/educationalcontent.html': base + '/education/',
+          '/ssra-universe-website/services/ourservices.html': base + '/services/',
+          '/ssra-universe-website/contact/contactus.html': base + '/contact/',
+          '/ssra-universe-website/privacy/privacypolicy.html': base + '/privacy/',
+          '/ssra-universe-website/about': base + '/about/',
+          '/ssra-universe-website/universe': base + '/universe/',
+          '/ssra-universe-website/entertainment': base + '/entertainment/',
+          '/ssra-universe-website/education': base + '/education/',
+          '/ssra-universe-website/services': base + '/services/',
+          '/ssra-universe-website/contact': base + '/contact/',
+          '/ssra-universe-website/privacy': base + '/privacy/',
+        }
+        var target = legacyMap[normalized]
+        if (target && l.pathname !== target) {
+          l.replace(l.origin + target + l.search + l.hash)
+        }
+      })()
     </script>
   </head>
-  <body style="background:#0C081A;color:#F8F7FB;font-family:sans-serif;text-align:center;padding:3rem;">
-    <noscript>
-      <p>Please visit <a href="/ssra-universe-website/" style="color:#E8A33D;">SSRA UNIVERSE</a>.</p>
-    </noscript>
+  <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0C081A;color:#F8F7FB;font-family:system-ui,-apple-system,sans-serif;padding:2rem;">
+    <main style="max-width:34rem;text-align:center;">
+      <p style="margin:0 0 0.75rem;color:#E8A33D;font-size:0.875rem;font-weight:700;letter-spacing:0.06em;">
+        404 · PAGE NOT FOUND
+      </p>
+      <h1 style="margin:0 0 1rem;font-size:2rem;line-height:1.2;">
+        This Corner of SSRA UNIVERSE Does Not Exist
+      </h1>
+      <p style="margin:0 0 1.75rem;color:#D2CFE0;font-size:1rem;line-height:1.6;">
+        The link you followed may be outdated or mistyped. Explore the official SSRA UNIVERSE pages below.
+      </p>
+      <nav aria-label="SSRA UNIVERSE Pages" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+        <a href="/ssra-universe-website/" style="background:#E8A33D;color:#1B1035;text-decoration:none;font-weight:700;padding:0.7rem 1.25rem;border-radius:0.5rem;">Home</a>
+        <a href="/ssra-universe-website/about/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">About Us</a>
+        <a href="/ssra-universe-website/universe/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Our Universe</a>
+        <a href="/ssra-universe-website/entertainment/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Entertainment</a>
+        <a href="/ssra-universe-website/education/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Educational Content</a>
+        <a href="/ssra-universe-website/services/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Our Services</a>
+        <a href="/ssra-universe-website/contact/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Contact Us</a>
+        <a href="/ssra-universe-website/privacy/" style="border:1px solid #33255B;background:#1B1035;color:#F8F7FB;text-decoration:none;font-weight:600;padding:0.7rem 1.1rem;border-radius:0.5rem;">Privacy Policy</a>
+      </nav>
+    </main>
   </body>
 </html>

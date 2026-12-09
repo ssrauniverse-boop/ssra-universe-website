@@ -61,7 +61,7 @@ export function HomePage() {
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                to="/universe"
+                to="/universe/"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
               >
                 <span>{t.common.exploreUniverse}</span>
@@ -69,14 +69,14 @@ export function HomePage() {
               </Link>
 
               <Link
-                to="/entertainment"
+                to="/entertainment/"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#E8A33D]/60 bg-[#1B1035]/80 px-6 py-3 text-sm font-semibold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D] hover:bg-[#26184A]"
               >
                 <span>{t.common.exploreEntertainment}</span>
               </Link>
 
               <Link
-                to="/contact"
+                to="/contact/"
                 className="inline-flex min-h-[46px] items-center justify-center px-3 py-3 text-sm font-semibold text-[#E8A33D] whitespace-nowrap transition-colors duration-200 hover:text-[#F5BE62]"
               >
                 {t.common.contactStudio}
@@ -153,7 +153,7 @@ export function HomePage() {
             </div>
 
             <Link
-              to="/universe"
+              to="/universe/"
               className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#E8A33D] whitespace-nowrap transition-colors duration-200 hover:text-[#F5BE62]"
             >
               <span>{t.common.exploreUniverse}</span>
@@ -215,7 +215,7 @@ export function HomePage() {
           </div>
 
           <Link
-            to="/entertainment"
+            to="/entertainment/"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#E8A33D] whitespace-nowrap transition-colors duration-200 hover:text-[#F5BE62]"
           >
             <span>{t.home.originalsAllCta}</span>
@@ -270,7 +270,7 @@ export function HomePage() {
               {t.home.servicesList.map((item) => (
                 <Link
                   key={item.title}
-                  to={`/contact?subject=${encodeURIComponent(item.title)}`}
+                  to={`/contact/?subject=${encodeURIComponent(item.title)}`}
                   className="group rounded-lg border border-[#33255B] bg-[#1B1035] p-5 transition-colors duration-200 hover:border-[#E8A33D]/75"
                 >
                   <h3 className="font-heading text-lg font-bold text-[#F8F7FB] transition-colors duration-200 group-hover:text-[#F5BE62]">
@@ -283,7 +283,7 @@ export function HomePage() {
 
             <div className="pt-2">
               <Link
-                to="/services"
+                to="/services/"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
               >
                 <span>{t.common.viewServices}</span>
@@ -352,7 +352,7 @@ export function HomePage() {
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                to="/contact"
+                to="/contact/"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
               >
                 <span>{t.common.contactStudio}</span>

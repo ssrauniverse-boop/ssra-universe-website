@@ -40,12 +40,27 @@ jobs:
 
       - name: Verify production dist output
         run: |
-          test -f dist/index.html
-          test -f dist/404.html
-          test -f dist/.nojekyll
-          test -f dist/assets/ssra-universe-original-logo.png
+          for f in \
+            dist/index.html \
+            dist/about/index.html \
+            dist/universe/index.html \
+            dist/entertainment/index.html \
+            dist/education/index.html \
+            dist/services/index.html \
+            dist/contact/index.html \
+            dist/privacy/index.html \
+            dist/404.html \
+            dist/robots.txt \
+            dist/sitemap.xml \
+            dist/.nojekyll \
+            dist/assets/ssra-universe-original-logo.png
+          do
+            test -f "$f"
+          done
           grep -q '/ssra-universe-website/assets/' dist/index.html
+          grep -q 'rel="canonical" href="https://ssrauniverse-boop.github.io/ssra-universe-website/about/"' dist/about/index.html
           ! grep -q '/src/main.jsx' dist/index.html
+          ! grep -q '/src/assets/' dist/about/index.html
           ! grep -q '%BASE_URL%' dist/index.html
 
       - name: Configure GitHub Pages

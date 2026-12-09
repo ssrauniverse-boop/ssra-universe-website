@@ -113,14 +113,14 @@ export function AboutPage() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              to="/universe"
+              to="/universe/"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
             >
               <span>{t.about.ctaBtn}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to="/contact"
+              to="/contact/"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-[#33255B] bg-[#0C081A] px-5 py-3 text-sm font-semibold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D]"
             >
               <span>{t.common.contactStudio}</span>

@@ -54,7 +54,7 @@ export function PrivacyPage() {
             <span>{BRAND.email}</span>
           </a>
           <Link
-            to="/contact"
+            to="/contact/"
             className="text-sm font-semibold text-[#F8F7FB] underline decoration-[#E8A33D] underline-offset-4 hover:text-[#F5BE62]"
           >
             {t.nav.contact}

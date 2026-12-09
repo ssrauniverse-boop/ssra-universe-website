@@ -113,7 +113,7 @@ export function EducationPage() {
           {mainTracks.map((track, idx) => {
             const media = EDUCATION_MEDIA[idx]
             const verifiedHref = media.videoId ? getVerifiedVideoUrl(media.videoId) : null
-            const enquireRoute = `/contact?subject=${encodeURIComponent(track.title)}`
+            const enquireRoute = `/contact/?subject=${encodeURIComponent(track.title)}`
             const metaLabel = verifiedHref
               ? t.common.verifiedRelease
               : media.upcoming
@@ -175,7 +175,7 @@ export function EducationPage() {
 
               <div>
                 <Link
-                  to={`/contact?subject=${encodeURIComponent(videoTrack.title)}`}
+                  to={`/contact/?subject=${encodeURIComponent(videoTrack.title)}`}
                   className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
                 >
                   <span>{t.education.ctaBtn}</span>
@@ -228,7 +228,7 @@ export function EducationPage() {
             </div>
 
             <Link
-              to={`/contact?subject=${encodeURIComponent(t.education.ctaHeading)}`}
+              to={`/contact/?subject=${encodeURIComponent(t.education.ctaHeading)}`}
               className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
             >
               <span>{t.education.ctaBtn}</span>

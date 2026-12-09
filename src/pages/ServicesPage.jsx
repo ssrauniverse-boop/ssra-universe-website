@@ -213,7 +213,7 @@ export function ServicesPage() {
                       </span>
 
                       <Link
-                        to={`/contact?subject=${encodeURIComponent(`${project.title} (${project.statusLabel})`)}`}
+                        to={`/contact/?subject=${encodeURIComponent(`${project.title} (${project.statusLabel})`)}`}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#E8A33D] transition-colors duration-200 hover:text-[#F5BE62]"
                       >
                         <span>{t.services.softwareEnquireBtn}</span>
@@ -250,7 +250,7 @@ export function ServicesPage() {
                 imageSrc={media.src}
                 fallbackSrc={media.fallback}
                 imageAlt={media.alt}
-                to={`/contact?subject=${encodeURIComponent(service.title)}`}
+                to={`/contact/?subject=${encodeURIComponent(service.title)}`}
                 actionLabel={t.common.enquireNow}
               />
             )
@@ -325,7 +325,7 @@ export function ServicesPage() {
                 </div>
                 <div>
                   <Link
-                    to={`/contact?subject=${encodeURIComponent('Commercial & Promotional Video Creation')}`}
+                    to={`/contact/?subject=${encodeURIComponent('Commercial & Promotional Video Creation')}`}
                     className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
                   >
                     <span>{t.services.commercialEmptyBtn}</span>
@@ -398,7 +398,7 @@ export function ServicesPage() {
           </div>
 
           <Link
-            to="/contact"
+            to="/contact/"
             className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
           >
             <span>{t.services.ctaBtn}</span>

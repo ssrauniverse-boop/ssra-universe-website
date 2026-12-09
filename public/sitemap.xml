@@ -5,31 +5,31 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/about</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/about/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/universe</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/universe/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/entertainment</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/entertainment/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/education</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/education/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/services</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/services/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/contact</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/contact/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/privacy</loc>
+    <loc>https://ssrauniverse-boop.github.io/ssra-universe-website/privacy/</loc>
     <priority>0.5</priority>
   </url>
 </urlset>

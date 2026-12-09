@@ -1,3 +1,4 @@
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { BRAND, MEDIA_ASSETS, OFFICIAL_VIDEOS, getVerifiedVideoUrl } from '../data/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { usePageSeo } from '../hooks/usePageSeo'
@@ -7,7 +8,7 @@ import { VideoCard } from '../components/VideoCard'
 import { YouTubeIcon } from '../components/SocialIcons'
 
 // Each Entertainment card uses a distinct studio photograph and either its exact
-// verified public YouTube video URL or an honest enquiry route (never a fabricated link).
+// verified public YouTube video URL (excluding owner-rejected content) or an honest enquiry route.
 const ENTERTAINMENT_MEDIA = [
   {
     src: MEDIA_ASSETS.heroStage,
@@ -31,13 +32,13 @@ const ENTERTAINMENT_MEDIA = [
     src: MEDIA_ASSETS.tamilHeritage,
     fallback: MEDIA_ASSETS.fallbackTemple,
     alt: 'Atmospheric Tamil architectural silhouette for cinematic storytelling',
-    videoId: 'm75ymCf1rrY',
+    videoId: 'ugiAFOBcwRc',
   },
   {
     src: MEDIA_ASSETS.commercialShoot,
     fallback: MEDIA_ASSETS.fallbackStudio,
     alt: 'Behind-the-scenes studio camera crew and precision lighting setup',
-    videoId: null, // No published BTS video yet — routes honestly to enquiry
+    videoId: null,
   },
   {
     src: MEDIA_ASSETS.aiVisuals,
@@ -51,7 +52,9 @@ export function EntertainmentPage() {
   usePageSeo('entertainment')
   const { t } = useLanguage()
 
-  const entertainmentVideos = OFFICIAL_VIDEOS.filter((v) => v.group === 'entertainment').slice(0, 6)
+  const entertainmentVideos = OFFICIAL_VIDEOS.filter(
+    (v) => v.group === 'entertainment' || v.group === 'culture'
+  )
 
   return (
     <>
@@ -79,7 +82,7 @@ export function EntertainmentPage() {
         </div>
       </section>
 
-      {/* SIX IMAGE-LED ENTERTAINMENT CARDS (MATCHING OUR UNIVERSE VISUAL QUALITY) */}
+      {/* SIX IMAGE-LED ENTERTAINMENT CARDS */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-22 lg:px-8">
         <div className="mb-12 flex max-w-2xl flex-col gap-2.5">
           <p className="text-sm font-semibold text-[#E8A33D]">
@@ -132,8 +135,8 @@ export function EntertainmentPage() {
             ))}
           </div>
 
-          {/* OFFICIAL YOUTUBE BANNER */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-xl border border-[#E8A33D]/55 bg-[#1B1035] p-8 md:flex-row md:items-center md:p-10">
+          {/* MORE VIDEOS ON YOUTUBE BUTTON */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl border border-[#E8A33D]/55 bg-[#1B1035] p-8 md:flex-row md:items-center md:p-10">
             <div className="flex max-w-xl flex-col gap-2">
               <h3 className="font-heading text-2xl font-bold text-[#F8F7FB]">
                 {t.entertainment.ctaTitle}
@@ -145,10 +148,12 @@ export function EntertainmentPage() {
               href={BRAND.socials.youtube.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] shrink-0 items-center gap-2.5 rounded-lg bg-[#E63946] px-6 py-3 text-sm font-bold text-white whitespace-nowrap transition-colors duration-200 hover:bg-[#d32f3c]"
+              className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
             >
-              <YouTubeIcon className="h-5 w-5" />
-              <span>{t.common.visitYoutube}</span>
+              <YouTubeIcon className="h-5 w-5 text-[#1B1035]" />
+              <span>{t.common.moreVideosCta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
           </div>
         </div>

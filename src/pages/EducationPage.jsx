@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { MEDIA_ASSETS, OFFICIAL_VIDEOS, getVerifiedVideoUrl } from '../data/siteConfig'
+import { ArrowRight, ExternalLink } from 'lucide-react'
+import { BRAND, MEDIA_ASSETS, OFFICIAL_VIDEOS, getVerifiedVideoUrl } from '../data/siteConfig'
 import { useLanguage } from '../context/useLanguage'
 import { usePageSeo } from '../hooks/usePageSeo'
 import { EditorialImageCard } from '../components/EditorialImageCard'
 import { ResilientImage } from '../components/ResilientImage'
 import { VideoCard } from '../components/VideoCard'
+import { YouTubeIcon } from '../components/SocialIcons'
 
 // Seven distinct bespoke images for the 7 Educational Content pillars.
 // Only pillars with genuine published public videos link to YouTube; upcoming tracks
@@ -201,6 +202,20 @@ export function EducationPage() {
             {educationalVideos.map((video) => (
               <VideoCard key={video.id} video={video} />
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href={BRAND.socials.youtube.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg border border-[#E8A33D]/60 bg-[#1B1035] px-6 py-3 text-sm font-bold text-[#F8F7FB] whitespace-nowrap transition-colors duration-200 hover:border-[#E8A33D] hover:bg-[#26184B]"
+            >
+              <YouTubeIcon className="h-4 w-4 text-[#E63946]" />
+              <span>{t.common.moreVideosCta}</span>
+              <ArrowRight className="h-4 w-4 text-[#E8A33D]" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+            </a>
           </div>
 
           {/* COLLABORATION CTA */}

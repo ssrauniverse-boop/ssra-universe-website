@@ -228,6 +228,19 @@ export function HomePage() {
             <VideoCard key={video.id} video={video} />
           ))}
         </div>
+
+        <div className="mt-10 flex justify-center">
+          <a
+            href={BRAND.socials.youtube.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-[#E8A33D] px-6 py-3 text-sm font-bold text-[#1B1035] whitespace-nowrap transition-colors duration-200 hover:bg-[#F5BE62]"
+          >
+            <YouTubeIcon className="h-4 w-4 text-[#1B1035]" />
+            <span>{t.common.moreVideosCta}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </section>
 
       {/* STUDIO CAPABILITIES PREVIEW */}

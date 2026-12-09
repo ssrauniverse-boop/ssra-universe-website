@@ -31,7 +31,7 @@ export function usePageSeo(pageKey) {
     document.title = seo.title
     document.documentElement.lang = lang
 
-    const canonicalUrl = `${window.location.origin}${location.pathname}`
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`
 
     upsertMeta('name', 'description', seo.description)
     upsertMeta('property', 'og:title', seo.title)

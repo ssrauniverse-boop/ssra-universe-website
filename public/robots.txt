@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/sitemap.xml
+Sitemap: https://ssrauniverse-boop.github.io/ssra-universe-website/sitemap.xml

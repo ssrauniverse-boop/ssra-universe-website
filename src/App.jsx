@@ -11,10 +11,12 @@ import { ContactPage } from './pages/ContactPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'
+
 export function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <Layout>
           <Routes>
             {/* Official 8 Routes */}

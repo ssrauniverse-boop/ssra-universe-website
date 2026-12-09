@@ -11,8 +11,8 @@
     <meta name="theme-color" content="#1B1035" />
 
     <!-- Favicon using the original SSRA UNIVERSE logo -->
-    <link rel="icon" type="image/png" href="/assets/ssra-universe-original-logo.png" />
-    <link rel="apple-touch-icon" href="/assets/ssra-universe-original-logo.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%assets/ssra-universe-original-logo.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%assets/ssra-universe-original-logo.png" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -24,11 +24,11 @@
     />
     <meta
       property="og:image"
-      content="https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/assets/ssra-universe-original-logo.png"
+      content="https://ssrauniverse-boop.github.io/ssra-universe-website/assets/ssra-universe-original-logo.png"
     />
     <meta
       property="og:url"
-      content="https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/"
+      content="https://ssrauniverse-boop.github.io/ssra-universe-website/"
     />
 
     <!-- Twitter / X Card -->
@@ -40,12 +40,12 @@
     />
     <meta
       name="twitter:image"
-      content="https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/assets/ssra-universe-original-logo.png"
+      content="https://ssrauniverse-boop.github.io/ssra-universe-website/assets/ssra-universe-original-logo.png"
     />
 
     <link
       rel="canonical"
-      href="https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/"
+      href="https://ssrauniverse-boop.github.io/ssra-universe-website/"
     />
 
     <!-- Official Locked Typography: Baloo Tamil 2 (Headings) & Hind Madurai (Body) -->
@@ -56,6 +56,26 @@
       rel="stylesheet"
     />
 
+    <!-- GitHub Pages SPA route restoration (paired with public/404.html) -->
+    <script>
+      ;(function (l) {
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(
+            null,
+            '',
+            l.pathname.replace(/\/$/, '') + decoded + l.hash
+          )
+        }
+      })(window.location)
+    </script>
+
     <!-- Schema.org Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
@@ -64,8 +84,8 @@
         "name": "SSRA UNIVERSE",
         "slogan": "EVERY STORY. EVERY EMOTION. A BIGGER UNIVERSE.",
         "description": "A creative studio and digital media universe where cinema, Tamil culture, storytelling, and purposeful education converge.",
-        "url": "https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/",
-        "logo": "https://ais-pre-r5asx5dyzri3pnem4jcfy5-331746696540.asia-northeast1.run.app/assets/ssra-universe-original-logo.png",
+        "url": "https://ssrauniverse-boop.github.io/ssra-universe-website/",
+        "logo": "https://ssrauniverse-boop.github.io/ssra-universe-website/assets/ssra-universe-original-logo.png",
         "email": "mailto:ssrauniverse@gmail.com",
         "sameAs": [
           "https://youtube.com/@ssrauniverse",

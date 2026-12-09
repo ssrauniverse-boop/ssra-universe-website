@@ -3,11 +3,14 @@ import tamilHeritageImg from '../assets/images/tamil_heritage_cinema_17967770565
 import educationStudioImg from '../assets/images/educational_studio_craft_1796777058163.jpg'
 import postProductionImg from '../assets/images/post_production_suite_1796777058034.jpg'
 
+const publicAsset = (relativePath) =>
+  `${import.meta.env.BASE_URL}${relativePath.replace(/^\/+/, '')}`
+
 export const BRAND = {
   name: 'SSRA UNIVERSE',
   tagline: 'EVERY STORY. EVERY EMOTION. A BIGGER UNIVERSE.',
   email: 'ssrauniverse@gmail.com',
-  logo: '/assets/ssra-universe-original-logo.png',
+  logo: publicAsset('assets/ssra-universe-original-logo.png'),
   socials: {
     youtube: {
       name: 'YouTube',
@@ -32,10 +35,10 @@ export const MEDIA_ASSETS = {
   tamilHeritage: tamilHeritageImg,
   educationStudio: educationStudioImg,
   postProduction: postProductionImg,
-  fallbackCinema: '/assets/cinema.svg',
-  fallbackTemple: '/assets/temple.svg',
-  fallbackEducation: '/assets/education.svg',
-  fallbackStudio: '/assets/studio.svg',
+  fallbackCinema: publicAsset('assets/cinema.svg'),
+  fallbackTemple: publicAsset('assets/temple.svg'),
+  fallbackEducation: publicAsset('assets/education.svg'),
+  fallbackStudio: publicAsset('assets/studio.svg'),
 }
 
 // Preserved verified official SSRA UNIVERSE YouTube productions from the imported repository
